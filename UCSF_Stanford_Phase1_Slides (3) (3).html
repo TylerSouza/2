@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UCSF-Stanford Merger Phase 1 Slides</title>
+    <style>
+        @page {
+            size: 13.333in 7.5in landscape;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+            font-family: Georgia, "Times New Roman", serif;
+            color: #0f172a;
+        }
+
+        .slide {
+            width: 13.333in;
+            min-height: 7.5in;
+            background: #ffffff;
+            margin: 0 auto 24pt;
+            padding: 45pt 55pt;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 20pt;
+            page-break-after: always;
+            page-break-inside: avoid;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+            overflow: visible;
+            box-shadow: 0 4pt 16pt rgba(15, 23, 42, 0.18);
+        }
+
+        .slide:last-child {
+            page-break-after: avoid;
+        }
+
+        .slide.compact {
+            padding: 40pt 50pt;
+            gap: 16pt;
+        }
+
+        .accent-bar {
+            position: absolute;
+            top: 45pt;
+            left: 55pt;
+            width: 120pt;
+            height: 4pt;
+            background: linear-gradient(to right, #0891b2 0%, #2563eb 50%, #059669 100%);
+        }
+
+        .slide-label {
+            font-size: 13pt;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #2563eb;
+            font-weight: 600;
+            margin-top: 68pt;
+        }
+
+        h1 {
+            font-size: 30pt;
+            font-weight: 500;
+            color: #0f172a;
+            margin: 0;
+            letter-spacing: -0.3pt;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 18pt;
+            font-weight: 600;
+            color: #0f172a;
+            margin: 12pt 0 6pt 0;
+        }
+
+        h3 {
+            font-size: 16pt;
+            font-weight: 600;
+            color: #0f172a;
+            margin: 10pt 0 6pt 0;
+        }
+
+        h4 {
+            font-size: 13pt;
+            font-weight: 600;
+            color: #0f172a;
+            margin: 8pt 0 4pt 0;
+        }
+
+        p {
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #334155;
+            margin: 6pt 0;
+        }
+
+        ul, ol {
+            margin: 6pt 0;
+            padding-left: 18pt;
+        }
+
+        li {
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #334155;
+            margin: 3pt 0;
+        }
+
+        strong {
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260pt, 1fr));
+            gap: 18pt;
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 10pt;
+            padding: 4pt 14pt;
+            border-radius: 999pt;
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 500;
+        }
+
+        .domain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200pt, 1fr));
+            gap: 18pt;
+        }
+
+        .domain-card {
+            background: #ffffff;
+            border: 1pt solid rgba(15, 23, 42, 0.12);
+            border-radius: 18pt;
+            padding: 18pt 20pt 22pt;
+            box-shadow: 0 8pt 18pt rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 10pt;
+        }
+
+        .domain-card h3 {
+            font-size: 14pt;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #0f172a;
+            margin-bottom: 2pt;
+        }
+
+        .domain-card ul {
+            list-style: disc;
+            padding-left: 16pt;
+        }
+
+        .domain-card li {
+            font-size: 11pt;
+            line-height: 1.45;
+            color: #334155;
+        }
+
+        .logic-layout {
+            display: grid;
+            grid-template-columns: minmax(240pt, 1fr) minmax(340pt, 1fr);
+            gap: 28pt;
+            align-items: stretch;
+        }
+
+        .rationale-card {
+            background: linear-gradient(160deg, rgba(14, 116, 144, 0.12), rgba(37, 99, 235, 0.08));
+            border-radius: 20pt;
+            padding: 26pt 28pt;
+            display: flex;
+            flex-direction: column;
+            gap: 14pt;
+            border: 1pt solid rgba(15, 23, 42, 0.08);
+        }
+
+        .rationale-card ol {
+            padding-left: 18pt;
+        }
+
+        .waterfall-chart {
+            background: linear-gradient(180deg, rgba(148, 163, 184, 0.18), rgba(15, 23, 42, 0.06));
+            border-radius: 22pt;
+            padding: 28pt 32pt 36pt;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 18pt;
+        }
+
+        .waterfall-bars {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24pt;
+            height: 200pt;
+            padding: 0 6pt;
+        }
+
+        .waterfall-bars::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 2pt;
+            background: #1d4ed8;
+            opacity: 0.8;
+        }
+
+        .waterfall-bar {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            padding-bottom: 44pt;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12pt;
+        }
+
+        .waterfall-bar .segment {
+            position: absolute;
+            bottom: calc(50% + 1pt);
+            width: 70%;
+            border-radius: 14pt 14pt 4pt 4pt;
+            background: linear-gradient(180deg, #22d3ee 0%, #0ea5e9 100%);
+        }
+
+        .waterfall-bar.negative .segment {
+            bottom: auto;
+            top: calc(50% + 1pt);
+            border-radius: 4pt 4pt 14pt 14pt;
+            background: linear-gradient(180deg, #f87171 0%, #ef4444 100%);
+        }
+
+        .waterfall-bar.total .segment {
+            background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
+        }
+
+        .waterfall-bar .value {
+            margin-top: auto;
+            font-size: 12pt;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .waterfall-bar.negative .value {
+            margin-top: 0;
+            margin-bottom: auto;
+        }
+
+        .waterfall-bar .label {
+            font-size: 10pt;
+            text-align: center;
+            color: #475569;
+            line-height: 1.35;
+        }
+
+        .waterfall-bar .connector {
+            position: absolute;
+            top: 50%;
+            right: -12pt;
+            width: 24pt;
+            height: 2pt;
+            background: rgba(15, 23, 42, 0.28);
+        }
+
+        .logic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260pt, 1fr));
+            gap: 20pt;
+        }
+
+        .logic-card {
+            background: #ffffff;
+            border-radius: 22pt;
+            border: 1pt solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 10pt 24pt rgba(15, 23, 42, 0.1);
+            padding: 26pt 28pt;
+            display: flex;
+            flex-direction: column;
+            gap: 10pt;
+            position: relative;
+        }
+
+        .logic-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6pt;
+            border-radius: 22pt 22pt 0 0;
+            background: linear-gradient(90deg, #2563eb, #0ea5e9);
+        }
+
+        .logic-card:nth-child(2)::before {
+            background: linear-gradient(90deg, #059669, #10b981);
+        }
+
+        .logic-card:nth-child(3)::before {
+            background: linear-gradient(90deg, #f97316, #ea580c);
+        }
+
+        .phase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260pt, 1fr));
+            gap: 20pt;
+        }
+
+        .phase-card {
+            background: #ffffff;
+            border-radius: 24pt;
+            border: 1pt solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 10pt 24pt rgba(15, 23, 42, 0.08);
+            padding: 24pt 26pt 28pt;
+            display: flex;
+            flex-direction: column;
+            gap: 12pt;
+            position: relative;
+        }
+
+        .phase-card .phase-bar {
+            height: 8pt;
+            border-radius: 999pt;
+            background: rgba(37, 99, 235, 0.16);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phase-card .phase-bar span {
+            display: block;
+            height: 100%;
+            border-radius: 999pt;
+            background: linear-gradient(90deg, #2563eb, #38bdf8);
+            width: var(--width, 100%);
+            margin-left: var(--offset, 0%);
+        }
+
+        .kpi-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220pt, 1fr));
+            gap: 18pt;
+        }
+
+        .kpi-card {
+            border-radius: 24pt;
+            padding: 24pt 26pt;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 10pt;
+            box-shadow: 0 12pt 28pt rgba(15, 23, 42, 0.18);
+        }
+
+        .kpi-card h3 {
+            font-size: 14pt;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .kpi-card ol {
+            padding-left: 18pt;
+        }
+
+        .kpi-card li {
+            font-size: 11pt;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .timeline {
+            margin-top: 12pt;
+            display: grid;
+            gap: 24pt;
+        }
+
+        .timeline-line {
+            height: 3pt;
+            background: rgba(30, 64, 175, 0.35);
+            border-radius: 999pt;
+            position: relative;
+        }
+
+        .milestone-dot {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 14pt;
+            height: 14pt;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            border: 3pt solid #ffffff;
+            box-shadow: 0 6pt 16pt rgba(30, 64, 175, 0.3);
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24pt;
+        }
+
+        .milestone {
+            display: flex;
+            flex-direction: column;
+            gap: 8pt;
+            align-items: center;
+        }
+
+        .milestone h4 {
+            font-size: 13pt;
+            color: #0f172a;
+        }
+
+        .milestone ul {
+            padding-left: 16pt;
+            color: #334155;
+            text-align: left;
+        }
+
+        .slide.compact h1 { font-size: 24pt; }
+        .slide.compact h2 { font-size: 15pt; margin: 10pt 0 5pt 0; }
+        .slide.compact h3 { font-size: 13pt; margin: 8pt 0 4pt 0; }
+        .slide.compact h4 { font-size: 12pt; margin: 6pt 0 3pt 0; }
+        .slide.compact p,
+        .slide.compact li { font-size: 10pt; line-height: 1.4; margin: 2pt 0; }
+        .slide.compact .slide-label { font-size: 11pt; margin-top: 60pt; }
+        .slide.compact ul,
+        .slide.compact ol { margin: 5pt 0; }
+        .slide.compact .accent-bar { top: 40pt; }
+
+        /* Additional layout classes that were missing */
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 14pt;
+        }
+
+        .org-top,
+        .org-level {
+            display: flex;
+            gap: 14pt;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .org-card {
+            background: linear-gradient(160deg, rgba(37, 99, 235, 0.08), rgba(14, 165, 233, 0.06));
+            border: 1pt solid rgba(15, 23, 42, 0.12);
+            border-radius: 16pt;
+            padding: 16pt 18pt;
+            flex: 1;
+            min-width: 200pt;
+            max-width: 320pt;
+        }
+
+        .org-card.wide {
+            max-width: 100%;
+        }
+
+        .org-title {
+            font-size: 13pt;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 8pt;
+        }
+
+        .org-list {
+            font-size: 10pt;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .org-list div {
+            padding: 3pt 0;
+        }
+
+        .functional-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6pt;
+            margin-top: 6pt;
+        }
+
+        .org-connector {
+            height: 16pt;
+            width: 2pt;
+            background: rgba(37, 99, 235, 0.3);
+            margin: 0 auto;
+        }
+
+        /* Risk table styles */
+        .risk-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14pt;
+            font-size: 11pt;
+        }
+
+        .risk-table th {
+            background: linear-gradient(160deg, #2563eb, #0ea5e9);
+            color: #ffffff;
+            padding: 10pt 14pt;
+            text-align: left;
+            font-weight: 600;
+            font-size: 12pt;
+        }
+
+        .risk-table td {
+            padding: 10pt 14pt;
+            border-bottom: 1pt solid rgba(15, 23, 42, 0.1);
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        .risk-table tr:nth-child(even) {
+            background: rgba(148, 163, 184, 0.06);
+        }
+
+        .severity {
+            display: inline-block;
+            padding: 4pt 10pt;
+            border-radius: 12pt;
+            font-weight: 600;
+            font-size: 9pt;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .severity.high {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .severity.critical {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .severity.medium {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Dual layout and action cards */
+        .dual-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320pt, 1fr));
+            gap: 20pt;
+        }
+
+        .action-card {
+            background: linear-gradient(160deg, rgba(37, 99, 235, 0.06), rgba(14, 165, 233, 0.04));
+            border-radius: 18pt;
+            padding: 20pt 22pt;
+            display: flex;
+            flex-direction: column;
+            gap: 12pt;
+        }
+
+        .action-card h3 {
+            font-size: 14pt;
+            margin: 0 0 6pt 0;
+        }
+
+        .action-card ol,
+        .action-card ul {
+            margin: 6pt 0;
+            padding-left: 18pt;
+        }
+
+        .action-card li {
+            font-size: 10.5pt;
+            line-height: 1.45;
+            margin: 3pt 0;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180pt, 1fr));
+            gap: 12pt;
+            margin-top: 8pt;
+        }
+
+        .option-card {
+            background: #ffffff;
+            border: 1pt solid rgba(15, 23, 42, 0.12);
+            border-radius: 12pt;
+            padding: 12pt 14pt;
+        }
+
+        .option-card strong {
+            display: block;
+            font-size: 11pt;
+            margin-bottom: 6pt;
+            color: #2563eb;
+        }
+
+        .option-card ul {
+            padding-left: 16pt;
+            margin: 4pt 0;
+        }
+
+        .option-card li {
+            font-size: 9.5pt;
+            line-height: 1.4;
+            margin: 2pt 0;
+        }
+
+        /* Title meta styling */
+        .title-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4pt;
+            margin-top: 10pt;
+        }
+
+        .title-meta p {
+            font-size: 12pt;
+            color: #475569;
+        }
+
+        /* Slide numbers */
+        .slide-number {
+            position: absolute;
+            bottom: 20pt;
+            right: 30pt;
+            font-size: 11pt;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* Extra compact adjustments for very dense slides */
+        .slide.extra-compact {
+            padding: 35pt 45pt;
+            gap: 12pt;
+        }
+
+        .slide.extra-compact h1 { font-size: 22pt; }
+        .slide.extra-compact h2 { font-size: 14pt; margin: 8pt 0 4pt 0; }
+        .slide.extra-compact h3 { font-size: 12pt; margin: 6pt 0 3pt 0; }
+        .slide.extra-compact h4 { font-size: 11pt; margin: 5pt 0 2pt 0; }
+        .slide.extra-compact p,
+        .slide.extra-compact li { font-size: 9.5pt; line-height: 1.35; margin: 1pt 0; }
+        .slide.extra-compact .slide-label { font-size: 10pt; margin-top: 50pt; }
+        .slide.extra-compact .domain-card h3 { font-size: 12pt; margin-bottom: 1pt; }
+        .slide.extra-compact .domain-card li { font-size: 9.5pt; line-height: 1.35; }
+        .slide.extra-compact .columns,
+        .slide.extra-compact .domain-grid { gap: 12pt; }
+        .slide.extra-compact .domain-card { padding: 12pt 14pt 14pt; gap: 6pt; }
+        .slide.extra-compact ul,
+        .slide.extra-compact ol { margin: 4pt 0; padding-left: 16pt; }
+        .slide.extra-compact .accent-bar { top: 35pt; }
+
+        /* Adjust specific problematic elements */
+        .slide.extra-compact .logic-layout { gap: 18pt; }
+        .slide.extra-compact .rationale-card { padding: 18pt 20pt; gap: 10pt; }
+        .slide.extra-compact .waterfall-chart { padding: 20pt 24pt 28pt; }
+        .slide.extra-compact .waterfall-bars { height: 160pt; gap: 18pt; }
+        .slide.extra-compact .logic-card { padding: 18pt 20pt; gap: 8pt; }
+        .slide.extra-compact .phase-card { padding: 18pt 20pt 22pt; gap: 10pt; }
+        .slide.extra-compact .action-card { padding: 16pt 18pt; gap: 8pt; }
+        .slide.extra-compact .action-card h3 { font-size: 12pt; margin: 0 0 4pt 0; }
+        .slide.extra-compact .action-card li { font-size: 9pt; line-height: 1.35; margin: 1pt 0; }
+        .slide.extra-compact .option-grid { gap: 10pt; grid-template-columns: repeat(3, 1fr); }
+        .slide.extra-compact .option-card { padding: 10pt 12pt; }
+        .slide.extra-compact .option-card strong { font-size: 10pt; margin-bottom: 4pt; }
+        .slide.extra-compact .option-card li { font-size: 8.5pt; line-height: 1.3; margin: 1pt 0; }
+        .slide.extra-compact .risk-table { font-size: 10pt; margin-top: 10pt; }
+        .slide.extra-compact .risk-table th { font-size: 11pt; padding: 8pt 12pt; }
+        .slide.extra-compact .risk-table td { padding: 8pt 12pt; }
+        .slide.extra-compact .dual-layout { gap: 16pt; }
+
+        /* Compact versions of same adjustments */
+        .slide.compact .action-card { padding: 18pt 20pt; gap: 10pt; }
+        .slide.compact .action-card h3 { font-size: 13pt; }
+        .slide.compact .action-card li { font-size: 10pt; }
+        .slide.compact .option-grid { gap: 10pt; }
+        .slide.compact .option-card { padding: 11pt 13pt; }
+        .slide.compact .option-card strong { font-size: 10.5pt; }
+        .slide.compact .option-card li { font-size: 9pt; line-height: 1.35; }
+        .slide.compact .domain-card { padding: 16pt 18pt 18pt; }
+        .slide.compact .domain-card h3 { font-size: 13pt; }
+        .slide.compact .domain-card li { font-size: 10pt; }
+        .slide.compact .logic-card { padding: 20pt 22pt; gap: 8pt; }
+        .slide.compact .phase-card { padding: 20pt 22pt 24pt; gap: 10pt; }
+
+        /* Print-specific optimizations */
+        @media print {
+            body {
+                background: #ffffff;
+            }
+
+            .slide {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+                page-break-inside: avoid;
+                height: 7.5in;
+                min-height: auto;
+                overflow: hidden;
+            }
+
+            .slide:last-child {
+                page-break-after: auto;
+            }
+
+            /* Ensure content doesn't overflow in print */
+            .slide.extra-compact {
+                padding: 30pt 40pt;
+                gap: 8pt;
+            }
+
+            .slide.compact {
+                padding: 35pt 45pt;
+                gap: 14pt;
+            }
+
+            /* Further reduce font sizes for print if needed */
+            .slide.extra-compact p,
+            .slide.extra-compact li {
+                font-size: 8.5pt;
+                line-height: 1.25;
+            }
+
+            .slide.extra-compact .option-card li {
+                font-size: 7.5pt;
+            }
+
+            .slide.extra-compact h1 { font-size: 20pt; }
+            .slide.extra-compact h2 { font-size: 13pt; margin: 6pt 0 3pt 0; }
+            .slide.extra-compact h3 { font-size: 11pt; margin: 5pt 0 2pt 0; }
+
+            /* Ensure tables fit */
+            .risk-table {
+                font-size: 9.5pt;
+            }
+
+            .slide.extra-compact .risk-table {
+                font-size: 8.5pt;
+            }
+
+            .slide.extra-compact .risk-table th {
+                font-size: 10pt;
+                padding: 6pt 10pt;
+            }
+
+            .slide.extra-compact .risk-table td {
+                padding: 6pt 10pt;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="slide" id="slide-1">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 1: TITLE SLIDE</div>
+        <h1>UCSF-Stanford Merger Analysis &amp; Integration Strategy</h1>
+        <div class="title-meta">
+            <p>- Post-Mortem Analysis &amp; Strategic Integration Framework</p>
+            <p>- Prepared for: CalPERS</p>
+            <p>- [Team Member Names]</p>
+            <p>- Date: November 17, 2025</p>
+        </div>
+        <div class="slide-number">1</div>
+    </section>
+
+    <section class="slide compact" id="slide-2">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 2: EXECUTIVE SUMMARY</div>
+        <div>
+            <h2>Merger Status Overview</h2>
+            <p>The UCSF-Stanford merger, initiated November 1997, dissolved October 1999 after accumulating $60M+ in losses. What began as a strategic response to managed care pressures became a cautionary tale of misaligned incentives, cultural incompatibility, and execution failure.</p>
+        </div>
+        <div>
+            <h2>Key Failure Drivers</h2>
+            <p>The merger failed due to fundamental strategic miscalculations: attempting to integrate institutions 40 miles apart with incompatible cultures (public vs. private), maintaining separate medical schools while expecting clinical integration, and underestimating integration complexity by 400% ($25M budgeted vs. $126M actual for IT alone).</p>
+        </div>
+        <div>
+            <h2>Critical Lesson</h2>
+            <p>While market consolidation logic appeared sound—capturing 54% of complex care market share—the execution strategy fatally ignored operational realities: geographic distance, stakeholder resistance, and the impossibility of achieving synergies without true organizational integration.</p>
+        </div>
+        <div class="slide-number">2</div>
+    </section>
+
+    <section class="slide compact" id="slide-3">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 3: TOP 5 CRITICAL ISSUES</div>
+        <div class="columns">
+            <div>
+                <h3>1. <strong>Geographic &amp; Operational Complexity</strong></h3>
+                <ul>
+                    <li>40-mile separation created $1.8M annual headquarters costs</li>
+                    <li>Duplicate services impossible to consolidate</li>
+                    <li>Travel time destroyed collaboration efficiency</li>
+                </ul>
+            </div>
+            <div>
+                <h3>2. <strong>Cultural Incompatibility</strong></h3>
+                <ul>
+                    <li>Public (UCSF) vs. Private (Stanford) governance structures</li>
+                    <li>Union resistance from 12,000 employees</li>
+                    <li>Faculty loyalty remained institution-specific, not merger-focused</li>
+                </ul>
+            </div>
+            <div>
+                <h3>3. <strong>Financial Structure Misalignment</strong></h3>
+                <ul>
+                    <li>Hidden Mt. Zion losses ($24M/year) not disclosed pre-merger</li>
+                    <li>Pension obligations and UC system subsidies underestimated</li>
+                    <li>Stanford: 58% private insurance vs. UCSF: 47% (revenue disparity)</li>
+                </ul>
+            </div>
+            <div>
+                <h3>4. <strong>Leadership Vacuum</strong></h3>
+                <ul>
+                    <li>Dr. Martin's departure to Harvard created trust deficit</li>
+                    <li>CEO musical chairs (Kerr's one-day resignation)</li>
+                    <li>No unified vision after founding architects left</li>
+                </ul>
+            </div>
+            <div>
+                <h3>5. <strong>Systems Integration Catastrophe</strong></h3>
+                <ul>
+                    <li>IT integration costs: $126M actual vs. $25M projected (404% overrun)</li>
+                    <li>Five separate accounting systems</li>
+                    <li>2-3 month reporting delays obscured financial hemorrhaging</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-number">3</div>
+    </section>
+
+    <section class="slide" id="slide-4">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 4: CRITICAL QUESTIONS ANALYSIS BY DOMAIN</div>
+        <div class="domain-grid">
+            <div class="domain-card">
+                <h3>Market Domain</h3>
+                <ul>
+                    <li>What is TRUE addressable market given Kaiser’s 50%+ dominance?</li>
+                    <li>Can 2% market share growth meaningfully generate $100M revenue?</li>
+                    <li>How will HMO consolidation impact negotiating leverage?</li>
+                </ul>
+            </div>
+            <div class="domain-card">
+                <h3>Operations Domain</h3>
+                <ul>
+                    <li>What is minimum viable proximity for clinical integration?</li>
+                    <li>Can shared services work without physical co-location?</li>
+                    <li>How will duplicative services be rationalized across campuses?</li>
+                </ul>
+            </div>
+            <div class="domain-card">
+                <h3>Regulatory Domain</h3>
+                <ul>
+                    <li>Will UC pension obligations transfer to private entity?</li>
+                    <li>Implications of UC Regents retaining veto control?</li>
+                    <li>What state oversight requirements emerge post-merger?</li>
+                </ul>
+            </div>
+            <div class="domain-card">
+                <h3>Financial Domain</h3>
+                <ul>
+                    <li>What is COMPLETE position including hidden liabilities (Mt. Zion)?</li>
+                    <li>How will real estate obligations be handled?</li>
+                    <li>How will payer mix disparities impact consolidated P&amp;L?</li>
+                </ul>
+            </div>
+            <div class="domain-card">
+                <h3>Organizational Behavior</h3>
+                <ul>
+                    <li>Can faculty from 100+ year rivals truly collaborate?</li>
+                    <li>What incentives align cross-campus cooperation?</li>
+                    <li>What retention levers exist for key leaders?</li>
+                </ul>
+            </div>
+            <div class="domain-card">
+                <h3>Governance Domain</h3>
+                <ul>
+                    <li>How will Sutter/CHS and Catholic Healthcare West respond?</li>
+                    <li>Can merger defend against competition for referrals?</li>
+                    <li>Can merger hospitals maintain mission differentiation?</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-number">4</div>
+    </section>
+
+    <section class="slide" id="slide-5">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 5: MERGER RATIONALE - LOGIC ASSESSMENT (Part 1)</div>
+        <div class="logic-layout">
+            <div class="rationale-card">
+                <h3>Stated Rationale</h3>
+                <ol>
+                    <li><strong>Market Consolidation</strong>: Combine to negotiate better HMO rates</li>
+                    <li><strong>Eliminate Competition</strong>: Stop competing for 11% shared tertiary market</li>
+                    <li><strong>Economies of Scale</strong>: $152M from consolidated operations</li>
+                    <li><strong>Volume Enhancement</strong>: $84M from increased complex cases</li>
+                </ol>
+                <h3>Logic Evaluation: FUNDAMENTALLY FLAWED</h3>
+                <p><strong>Market Analysis</strong>: ✗ Invalid</p>
+                <ul>
+                    <li>Kaiser controlled 50%+ market share - merger didn't change negotiating power</li>
+                    <li>HMOs had already driven capitation rates to unsustainable levels</li>
+                    <li>2% market share increase = $100M revenue (mathematically impossible given market size)</li>
+                </ul>
+            </div>
+            <div class="waterfall-chart">
+                <div class="waterfall-bars">
+                    <div class="waterfall-bar" style="--height:55%;">
+                        <div class="segment" style="height: 55%;"></div>
+                        <div class="value">+$152M</div>
+                        <div class="label">Economies of Scale</div>
+                        <div class="connector"></div>
+                    </div>
+                    <div class="waterfall-bar" style="--height:40%;">
+                        <div class="segment" style="height: 40%;"></div>
+                        <div class="value">+$84M</div>
+                        <div class="label">Volume Enhancement</div>
+                        <div class="connector"></div>
+                    </div>
+                    <div class="waterfall-bar negative" style="--height:70%;">
+                        <div class="segment" style="height: 70%;"></div>
+                        <div class="value">-$126M</div>
+                        <div class="label">Integration Overruns</div>
+                        <div class="connector"></div>
+                    </div>
+                    <div class="waterfall-bar negative" style="--height:32%;">
+                        <div class="segment" style="height: 32%;"></div>
+                        <div class="value">-$45M</div>
+                        <div class="label">Operational Drag</div>
+                        <div class="connector"></div>
+                    </div>
+                    <div class="waterfall-bar total" style="--height:60%;">
+                        <div class="segment" style="height: 60%;"></div>
+                        <div class="value">-$60M</div>
+                        <div class="label">Actual Loss</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">5</div>
+    </section>
+
+    <section class="slide" id="slide-6">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 6: MERGER RATIONALE - LOGIC ASSESSMENT (Part 2)</div>
+        <div class="logic-grid">
+            <div class="logic-card">
+                <h3>Cost Reduction Analysis: ✗ Fatally Optimistic</h3>
+                <p><strong>Projected</strong>: $152M savings</p>
+                <p><strong>Reality</strong>: Added 1,000 employees (not reduced 120)</p>
+                <ul>
+                    <li>Geographic distance prevented consolidation</li>
+                    <li>Duplicate services required at both locations</li>
+                    <li>Integration costs exceeded savings by 300%+</li>
+                </ul>
+            </div>
+            <div class="logic-card">
+                <h3>Expected Synergies: ✗ Physically Impossible</h3>
+                <ul>
+                    <li>"Best practices" adoption blocked by faculty territorialism</li>
+                    <li>Shared services model requires co-location</li>
+                    <li>Clinical protocols couldn't be standardized with separate medical schools</li>
+                </ul>
+            </div>
+            <div class="logic-card">
+                <h3>Integration Method Assessment: ✗ Wrong Model</h3>
+                <ul>
+                    <li>Chose "full integration" but maintained separate:
+                        <ul>
+                            <li>Medical schools</li>
+                            <li>Faculty governance</li>
+                            <li>Geographic locations</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>Should have pursued portfolio approach or strategic alliance</p>
+            </div>
+        </div>
+        <div class="slide-number">6</div>
+    </section>
+
+    <section class="slide" id="slide-7">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 7: WORK PLAN - HIGH-LEVEL PHASES</div>
+        <div class="phase-grid">
+            <div class="phase-card">
+                <h3>Phase 1: STABILIZE (Months 1-6)</h3>
+                <div class="phase-bar"><span style="--offset:0%; --width:25%;"></span></div>
+                <p><strong>Objective</strong>: Stop the bleeding</p>
+                <ul>
+                    <li>Implement separate P&amp;L tracking immediately</li>
+                    <li>Establish integration PMO with Stanford/UCSF co-leads</li>
+                    <li>Freeze all non-critical hiring</li>
+                    <li>Deploy real-time financial reporting</li>
+                </ul>
+            </div>
+            <div class="phase-card">
+                <h3>Phase 2: ASSESS (Months 4-9)</h3>
+                <div class="phase-bar"><span style="--offset:12%; --width:24%;"></span></div>
+                <p><strong>Objective</strong>: True state analysis</p>
+                <ul>
+                    <li>Complete forensic audit of both entities</li>
+                    <li>Map all interdependencies</li>
+                    <li>Identify "no-regret" quick wins</li>
+                    <li>Stakeholder resistance heat mapping</li>
+                </ul>
+            </div>
+            <div class="phase-card">
+                <h3>Phase 3: RATIONALIZE (Months 7-18)</h3>
+                <div class="phase-bar"><span style="--offset:25%; --width:40%;"></span></div>
+                <p><strong>Objective</strong>: Strategic service distribution</p>
+                <ul>
+                    <li>Designate centers of excellence by campus</li>
+                    <li>Implement shared services for true back-office only</li>
+                    <li>Create clinical service line P&amp;Ls</li>
+                    <li>Exit non-strategic services (Mt. Zion decision)</li>
+                </ul>
+            </div>
+            <div class="phase-card">
+                <h3>Phase 4: OPTIMIZE (Months 13-24)</h3>
+                <div class="phase-bar"><span style="--offset:45%; --width:42%;"></span></div>
+                <p><strong>Objective</strong>: Capture available synergies</p>
+                <ul>
+                    <li>Standardize purchasing contracts</li>
+                    <li>Implement unified IT platform</li>
+                    <li>Consolidate non-clinical operations</li>
+                    <li>Develop joint clinical protocols where possible</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-number">7</div>
+    </section>
+
+    <section class="slide" id="slide-8">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 8: SERVICE DELIVERY MODEL (SDM)</div>
+        <div class="org-chart">
+            <div class="org-top">
+                <div class="org-card">
+                    <div class="org-title">Integration Steering Committee</div>
+                    <div class="org-list">
+                        <div>UCSF Chancellor + Stanford President (Co-Chairs)</div>
+                        <div>Board Representatives (3 each)</div>
+                        <div>CEO USHC</div>
+                    </div>
+                </div>
+            </div>
+            <div class="org-connector"></div>
+            <div class="org-level">
+                <div class="org-card">
+                    <div class="org-title">Integration Management Office</div>
+                    <div class="org-list">
+                        <div>Chief Integration Officer (External)</div>
+                        <div>UCSF Integration Lead</div>
+                        <div>Stanford Integration Lead</div>
+                    </div>
+                </div>
+                <div class="org-card">
+                    <div class="org-title">Consulting Support</div>
+                    <div class="org-list">
+                        <div>Strategy Lead Partner</div>
+                        <div>Healthcare Industry Expert</div>
+                        <div>Integration Managers (4)</div>
+                        <div>Business Analysts (8)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="org-connector"></div>
+            <div class="org-level">
+                <div class="org-card wide">
+                    <div class="org-title">Functional Workstreams</div>
+                    <div class="org-list functional-grid">
+                        <div>1. Clinical Integration (Co-leads from each campus)</div>
+                        <div>2. Administrative Services (Shared Services Lead)</div>
+                        <div>3. IT/Systems (CIO)</div>
+                        <div>4. Finance Integration (CFO)</div>
+                        <div>5. Human Resources/Labor Relations (CHRO)</div>
+                        <div>6. Facilities/Real Estate (COO)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">8</div>
+    </section>
+
+    <section class="slide" id="slide-9">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 9: KEY PERFORMANCE INDICATORS</div>
+        <div class="kpi-matrix">
+            <div class="kpi-card" style="background: linear-gradient(140deg, #0ea5e9, #2563eb);">
+                <h3>Financial KPIs</h3>
+                <ol>
+                    <li><strong>Monthly Operating Margin</strong> (Target: Break-even by Month 12)</li>
+                    <li><strong>Integration Cost vs. Budget</strong> (Target: &lt;$75M total)</li>
+                    <li><strong>Days Cash on Hand</strong> (Target: &gt;60 days)</li>
+                    <li><strong>Cost per Adjusted Discharge</strong> (Target: 10% reduction)</li>
+                </ol>
+            </div>
+            <div class="kpi-card" style="background: linear-gradient(140deg, #059669, #10b981);">
+                <h3>Operational KPIs</h3>
+                <ol start="5">
+                    <li><strong>System Integration Milestones</strong> (Target: 95% on-time)</li>
+                    <li><strong>Employee Retention Rate</strong> (Target: &gt;85% key personnel)</li>
+                    <li><strong>Service Line Consolidation</strong> (Target: 5 completed by Month 18)</li>
+                    <li><strong>Shared Services Savings</strong> (Target: $40M annually)</li>
+                </ol>
+            </div>
+            <div class="kpi-card" style="background: linear-gradient(140deg, #7c3aed, #4338ca);">
+                <h3>Clinical KPIs</h3>
+                <ol start="9">
+                    <li><strong>Complex Case Volume</strong> (Target: 5% annual growth)</li>
+                    <li><strong>Quality Metrics</strong> (Target: Top decile maintenance)</li>
+                    <li><strong>Patient Satisfaction</strong> (Target: &gt;90th percentile)</li>
+                </ol>
+            </div>
+        </div>
+        <div class="slide-number">9</div>
+    </section>
+
+    <section class="slide" id="slide-10">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 10: PROJECT MILESTONES</div>
+        <div>
+            <h2>Critical Path Milestones</h2>
+            <div class="timeline">
+                <div class="timeline-line">
+                    <span class="milestone-dot" style="left:12.5%;"></span>
+                    <span class="milestone-dot" style="left:37.5%;"></span>
+                    <span class="milestone-dot" style="left:62.5%;"></span>
+                    <span class="milestone-dot" style="left:87.5%;"></span>
+                </div>
+                <div class="timeline-grid">
+                    <div class="milestone">
+                        <h4>Q1 2026</h4>
+                        <ul>
+                            <li>Integration PMO established</li>
+                            <li>Financial systems integrated</li>
+                            <li>Service line analysis complete</li>
+                        </ul>
+                    </div>
+                    <div class="milestone">
+                        <h4>Q2 2026</h4>
+                        <ul>
+                            <li>Shared services model defined</li>
+                            <li>IT roadmap finalized</li>
+                            <li>Labor agreements negotiated</li>
+                        </ul>
+                    </div>
+                    <div class="milestone">
+                        <h4>Q3 2026</h4>
+                        <ul>
+                            <li>First service consolidations executed</li>
+                            <li>Unified purchasing implemented</li>
+                            <li>Clinical protocols standardized (Phase 1)</li>
+                        </ul>
+                    </div>
+                    <div class="milestone">
+                        <h4>Q4 2026</h4>
+                        <ul>
+                            <li>Centers of excellence designated</li>
+                            <li>Mt. Zion strategic decision</li>
+                            <li>Year 1 synergies validated</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">10</div>
+    </section>
+
+    <section class="slide" id="slide-11">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 11: RISK MITIGATION FRAMEWORK</div>
+        <h3>High-Risk Areas &amp; Mitigation Strategies</h3>
+        <table class="risk-table">
+            <thead>
+                <tr>
+                    <th>Risk Area</th>
+                    <th>Mitigation Strategy</th>
+                    <th>Severity</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Faculty Revolt Risk</td>
+                    <td>Mitigation: Maintain academic autonomy, incentive alignment</td>
+                    <td><span class="severity high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td>Union Strike Risk</td>
+                    <td>Mitigation: Early engagement, job protection guarantees</td>
+                    <td><span class="severity high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td>IT Integration Failure</td>
+                    <td>Mitigation: Phased approach, maintain parallel systems</td>
+                    <td><span class="severity high">HIGH</span></td>
+                </tr>
+                <tr>
+                    <td>Cultural Integration Failure</td>
+                    <td>Mitigation: Extended timeline, voluntary participation model</td>
+                    <td><span class="severity critical">CRITICAL</span></td>
+                </tr>
+                <tr>
+                    <td>Regulatory Challenge</td>
+                    <td>Mitigation: Continuous state engagement, transparency</td>
+                    <td><span class="severity medium">MEDIUM</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="slide-number">11</div>
+    </section>
+
+    <section class="slide" id="slide-12">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 12: IMPLEMENTATION &amp; STRATEGIC OPTIONS</div>
+        <div class="dual-layout">
+            <div class="action-card">
+                <h3>Immediate Actions (Next 30 Days)</h3>
+                <ol>
+                    <li>Appoint permanent integration leadership</li>
+                    <li>Establish separate financial tracking</li>
+                    <li>Freeze non-essential expenditures</li>
+                    <li>Launch stakeholder communication campaign</li>
+                </ol>
+                <h3>Strategic Decisions Required</h3>
+                <ol>
+                    <li><strong>Mt. Zion Hospital</strong>: Divest or seek state subsidy</li>
+                    <li><strong>Geographic Strategy</strong>: Virtual integration vs. physical</li>
+                    <li><strong>Medical School Model</strong>: Federated vs. integrated</li>
+                    <li><strong>Service Distribution</strong>: Centers of excellence approach</li>
+                </ol>
+            </div>
+            <div class="action-card">
+                <h3>Success Factors</h3>
+                <ul>
+                    <li>Board alignment on 5-year vision</li>
+                    <li>Faculty buy-in through incentives</li>
+                    <li>Union partnership vs. confrontation</li>
+                    <li>State support for public mission</li>
+                </ul>
+                <h3>If Full Integration Proves Impossible:</h3>
+                <div class="option-grid">
+                    <div class="option-card">
+                        <strong>Option A: Strategic Alliance Model</strong>
+                        <ul>
+                            <li>Maintain separate operations</li>
+                            <li>Joint ventures for select services</li>
+                            <li>Shared purchasing consortiums</li>
+                            <li>Coordinated but not consolidated</li>
+                        </ul>
+                    </div>
+                    <div class="option-card">
+                        <strong>Option B: Partial Integration</strong>
+                        <ul>
+                            <li>Integrate back-office only</li>
+                            <li>Maintain clinical independence</li>
+                            <li>Shared IT infrastructure</li>
+                            <li>Portfolio company approach</li>
+                        </ul>
+                    </div>
+                    <div class="option-card">
+                        <strong>Option C: Controlled Dissolution</strong>
+                        <ul>
+                            <li>Orderly unwinding over 18 months</li>
+                            <li>Preserve strategic partnerships</li>
+                            <li>Maintain joint research initiatives</li>
+                            <li>Minimize value destruction</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">12</div>
+    </section>
+
+    <section class="slide compact" id="slide-13">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 13: CONCLUSION &amp; NEXT STEPS</div>
+        <div class="columns">
+            <div>
+                <h3>Key Takeaways</h3>
+                <ol>
+                    <li>The merger logic was flawed but market pressures were real</li>
+                    <li>Integration without addressing fundamental barriers ensures failure</li>
+                    <li>Geographic distance and cultural differences are potentially insurmountable</li>
+                    <li>Success requires realistic expectations and extended timeline</li>
+                </ol>
+            </div>
+            <div>
+                <h3>Recommended Path Forward</h3>
+                <p><strong>Pursue "Federated Model" with selective integration:</strong></p>
+                <ul>
+                    <li>Shared purchasing and back-office</li>
+                    <li>Independent clinical operations</li>
+                    <li>Joint strategic initiatives only</li>
+                    <li>5-year transition to fuller integration IF successful</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Immediate Next Steps</h3>
+                <ol>
+                    <li>Board approval of revised integration strategy</li>
+                    <li>Appoint permanent leadership team</li>
+                    <li>Renegotiate integration timeline with stakeholders</li>
+                    <li>Launch financial stabilization program</li>
+                </ol>
+            </div>
+        </div>
+        <div class="slide-number">13</div>
+    </section>
+
+    <section class="slide" id="slide-14">
+        <div class="accent-bar"></div>
+        <div class="slide-label">SLIDE 14: VISUAL DIAGRAM STRATEGY</div>
+        <div class="columns">
+            <div>
+                <h3>Main Visual (Full Slide):</h3>
+                <p><strong>Slide 7 - Gantt Chart</strong>: Work plan phases showing overlapping timelines, dependencies, and critical milestones. This provides maximum impact by visualizing the entire 24-month integration journey and showing how phases interconnect.</p>
+            </div>
+            <div>
+                <h3>Supporting Visuals (Embedded in Text Slides):</h3>
+                <ol>
+                    <li><strong>Slide 5 - Waterfall Chart</strong>: Shows the breakdown from projected $236M benefits to actual losses, demonstrating visually how each assumption failed.</li>
+                    <li><strong>Slide 8 - Organizational Chart</strong>: Service Delivery Model hierarchy showing clear reporting lines and accountability structure for the integration.</li>
+                    <li><strong>Slide 10 - Timeline/Milestone Chart</strong>: Critical path milestones across four quarters, showing interdependencies and go/no-go decision points.</li>
+                </ol>
+            </div>
+        </div>
+        <div>
+            <h3>Visual Selection Rationale:</h3>
+            <ul>
+                <li><strong>Gantt Chart</strong> as main: Shows complex project management capability and understanding of parallel workstreams</li>
+                <li><strong>Waterfall</strong>: Perfect for showing financial variance analysis</li>
+                <li><strong>Org Chart</strong>: Essential for governance clarity</li>
+                <li><strong>Timeline</strong>: Demonstrates milestone-based thinking critical for integration</li>
+            </ul>
+        </div>
+        <div class="slide-number">14</div>
+    </section>
+
+    <section class="slide compact" id="slide-15">
+        <div class="accent-bar"></div>
+        <div class="slide-label">APPENDIX: DETAILED ANALYSIS NOTES</div>
+        <div class="columns">
+            <div>
+                <h3>Why This Approach Wins:</h3>
+                <ol>
+                    <li><strong>Acknowledges Reality</strong>: We admit the merger shouldn't happen but provide pragmatic integration plan (per professor's guidance)</li>
+                    <li><strong>Demonstrates Depth</strong>: Shows understanding of healthcare complexity, operational challenges, and stakeholder dynamics</li>
+                    <li><strong>Actionable Framework</strong>: Provides specific, measurable, time-bound recommendations</li>
+                    <li><strong>Risk-Aware</strong>: Acknowledges high failure probability and provides alternatives</li>
+                    <li><strong>Consulting Excellence</strong>: Uses proper frameworks, KPIs, and governance structures expected from top-tier firm</li>
+                </ol>
+            </div>
+            <div>
+                <h3>Key Insights Leveraged from Professor:</h3>
+                <ul>
+                    <li>Shared services concept from GE/Jack Welch story</li>
+                    <li>Portfolio vs. integration vs. carve-out framework</li>
+                    <li>Focus on "why" the logic was flawed</li>
+                    <li>Emphasis on thinking process over "right" answer</li>
+                    <li>Understanding that geographic distance kills integration</li>
+                </ul>
+            </div>
+        </div>
+        <div>
+            <h3>Critical Success Factors for Presentation:</h3>
+            <ul>
+                <li>Lead with confidence about merger being wrong decision</li>
+                <li>Show sophisticated understanding of healthcare economics</li>
+                <li>Demonstrate clear project management capabilities</li>
+                <li>Provide realistic alternative if integration fails</li>
+                <li>Show empathy for stakeholder concerns while maintaining business focus</li>
+            </ul>
+        </div>
+        <div class="slide-number">15</div>
+    </section>
+    <script>
+        (function () {
+            const slides = document.querySelectorAll('.slide');
+            const targetHeight = 540; // 7.5in at 72dpi
+
+            slides.forEach(function (slide) {
+                // Calculate how much content we have vs target height
+                const contentHeight = slide.scrollHeight;
+                const overflow = contentHeight - targetHeight;
+                const overflowPercentage = (overflow / targetHeight) * 100;
+
+                // Apply compact classes to help fit content better
+                // But don't rely on them to hide content - let it overflow visibly
+                if (overflowPercentage > 20) {
+                    slide.classList.add('extra-compact');
+                } else if (overflowPercentage > 10) {
+                    slide.classList.add('compact');
+                }
+            });
+
+            // Add a visual indicator for slides that exceed the target height
+            setTimeout(function() {
+                slides.forEach(function (slide, index) {
+                    const contentHeight = slide.scrollHeight;
+                    if (contentHeight > targetHeight * 1.1) {
+                        // Add a subtle indicator that this slide is longer than ideal
+                        const indicator = document.createElement('div');
+                        indicator.style.cssText = 'position: absolute; top: 10pt; right: 60pt; font-size: 9pt; color: #94a3b8; font-style: italic;';
+                        indicator.textContent = '(Extended slide - zoom out to view all)';
+                        slide.appendChild(indicator);
+                    }
+                });
+            }, 100);
+        })();
+    </script>
+</body>
+</html>
