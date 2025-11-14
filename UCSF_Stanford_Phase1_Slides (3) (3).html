@@ -18,27 +18,30 @@
         body {
             margin: 0;
             padding: 0;
-            background: #f5f5f5;
-            font-family: Georgia, "Times New Roman", serif;
+            background: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
             color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         .slide {
             width: 13.333in;
             min-height: 7.5in;
             background: #ffffff;
-            margin: 0 auto 24pt;
-            padding: 45pt 55pt;
+            margin: 0 auto 28pt;
+            padding: 50pt 60pt;
             position: relative;
             display: flex;
             flex-direction: column;
-            gap: 20pt;
+            gap: 22pt;
             page-break-after: always;
             page-break-inside: avoid;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
             overflow: visible;
-            box-shadow: 0 4pt 16pt rgba(15, 23, 42, 0.18);
+            box-shadow: 0 1pt 3pt rgba(15, 23, 42, 0.08), 0 8pt 24pt rgba(15, 23, 42, 0.12);
+            border: 1pt solid rgba(15, 23, 42, 0.04);
         }
 
         .slide:last-child {
@@ -46,80 +49,85 @@
         }
 
         .slide.compact {
-            padding: 40pt 50pt;
-            gap: 16pt;
+            padding: 45pt 55pt;
+            gap: 18pt;
         }
 
         .accent-bar {
             position: absolute;
-            top: 45pt;
-            left: 55pt;
-            width: 120pt;
-            height: 4pt;
-            background: linear-gradient(to right, #0891b2 0%, #2563eb 50%, #059669 100%);
+            top: 50pt;
+            left: 60pt;
+            width: 140pt;
+            height: 3pt;
+            background: linear-gradient(90deg, #0ea5e9 0%, #3b82f6 35%, #2563eb 70%, #1e40af 100%);
+            border-radius: 999pt;
+            box-shadow: 0 2pt 8pt rgba(37, 99, 235, 0.25);
         }
 
         .slide-label {
-            font-size: 13pt;
-            letter-spacing: 0.12em;
+            font-size: 11pt;
+            letter-spacing: 0.15em;
             text-transform: uppercase;
-            color: #2563eb;
-            font-weight: 600;
-            margin-top: 68pt;
+            color: #3b82f6;
+            font-weight: 700;
+            margin-top: 70pt;
+            opacity: 0.9;
         }
 
         h1 {
-            font-size: 30pt;
-            font-weight: 500;
+            font-size: 32pt;
+            font-weight: 700;
             color: #0f172a;
             margin: 0;
-            letter-spacing: -0.3pt;
-            line-height: 1.2;
+            letter-spacing: -0.5pt;
+            line-height: 1.15;
         }
 
         h2 {
-            font-size: 18pt;
-            font-weight: 600;
+            font-size: 19pt;
+            font-weight: 700;
             color: #0f172a;
-            margin: 12pt 0 6pt 0;
+            margin: 14pt 0 8pt 0;
+            letter-spacing: -0.2pt;
         }
 
         h3 {
             font-size: 16pt;
-            font-weight: 600;
+            font-weight: 700;
             color: #0f172a;
-            margin: 10pt 0 6pt 0;
+            margin: 12pt 0 7pt 0;
+            letter-spacing: -0.1pt;
         }
 
         h4 {
             font-size: 13pt;
-            font-weight: 600;
-            color: #0f172a;
-            margin: 8pt 0 4pt 0;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 10pt 0 5pt 0;
         }
 
         p {
-            font-size: 11pt;
-            line-height: 1.5;
-            color: #334155;
-            margin: 6pt 0;
+            font-size: 11.5pt;
+            line-height: 1.6;
+            color: #475569;
+            margin: 7pt 0;
         }
 
         ul, ol {
-            margin: 6pt 0;
-            padding-left: 18pt;
+            margin: 8pt 0;
+            padding-left: 20pt;
         }
 
         li {
             font-size: 11pt;
-            line-height: 1.5;
-            color: #334155;
-            margin: 3pt 0;
+            line-height: 1.65;
+            color: #475569;
+            margin: 4pt 0;
         }
 
         strong {
             color: #0f172a;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .columns {
@@ -131,11 +139,13 @@
         .pill {
             display: inline-block;
             font-size: 10pt;
-            padding: 4pt 14pt;
+            padding: 5pt 16pt;
             border-radius: 999pt;
-            background: #dbeafe;
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
             color: #1e40af;
-            font-weight: 500;
+            font-weight: 700;
+            border: 1pt solid #93c5fd;
+            letter-spacing: 0.02em;
         }
 
         .domain-grid {
@@ -146,13 +156,19 @@
 
         .domain-card {
             background: #ffffff;
-            border: 1pt solid rgba(15, 23, 42, 0.12);
-            border-radius: 18pt;
-            padding: 18pt 20pt 22pt;
-            box-shadow: 0 8pt 18pt rgba(15, 23, 42, 0.08);
+            border: 1pt solid rgba(15, 23, 42, 0.08);
+            border-radius: 16pt;
+            padding: 22pt 24pt 26pt;
+            box-shadow: 0 1pt 3pt rgba(15, 23, 42, 0.05), 0 6pt 16pt rgba(15, 23, 42, 0.08);
             display: flex;
             flex-direction: column;
-            gap: 10pt;
+            gap: 12pt;
+            transition: all 0.2s ease;
+        }
+
+        .domain-card:hover {
+            box-shadow: 0 2pt 4pt rgba(15, 23, 42, 0.06), 0 10pt 24pt rgba(15, 23, 42, 0.12);
+            transform: translateY(-1pt);
         }
 
         .domain-card h3 {
@@ -182,13 +198,14 @@
         }
 
         .rationale-card {
-            background: linear-gradient(160deg, rgba(14, 116, 144, 0.12), rgba(37, 99, 235, 0.08));
-            border-radius: 20pt;
-            padding: 26pt 28pt;
+            background: linear-gradient(145deg, rgba(59, 130, 246, 0.08) 0%, rgba(37, 99, 235, 0.05) 50%, rgba(14, 165, 233, 0.08) 100%);
+            border-radius: 18pt;
+            padding: 28pt 32pt;
             display: flex;
             flex-direction: column;
-            gap: 14pt;
-            border: 1pt solid rgba(15, 23, 42, 0.08);
+            gap: 16pt;
+            border: 1pt solid rgba(59, 130, 246, 0.15);
+            box-shadow: 0 1pt 3pt rgba(15, 23, 42, 0.04), 0 4pt 12pt rgba(59, 130, 246, 0.08);
         }
 
         .rationale-card ol {
@@ -196,13 +213,15 @@
         }
 
         .waterfall-chart {
-            background: linear-gradient(180deg, rgba(148, 163, 184, 0.18), rgba(15, 23, 42, 0.06));
-            border-radius: 22pt;
-            padding: 28pt 32pt 36pt;
+            background: linear-gradient(160deg, rgba(148, 163, 184, 0.12) 0%, rgba(203, 213, 225, 0.15) 50%, rgba(148, 163, 184, 0.08) 100%);
+            border-radius: 20pt;
+            padding: 30pt 36pt 40pt;
             position: relative;
             display: flex;
             flex-direction: column;
-            gap: 18pt;
+            gap: 20pt;
+            border: 1pt solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 1pt 3pt rgba(15, 23, 42, 0.04), 0 6pt 18pt rgba(15, 23, 42, 0.08);
         }
 
         .waterfall-bars {
@@ -221,9 +240,10 @@
             left: 0;
             right: 0;
             top: 50%;
-            height: 2pt;
-            background: #1d4ed8;
-            opacity: 0.8;
+            height: 2.5pt;
+            background: linear-gradient(90deg, transparent 0%, #2563eb 10%, #2563eb 90%, transparent 100%);
+            opacity: 0.65;
+            border-radius: 999pt;
         }
 
         .waterfall-bar {
@@ -241,19 +261,22 @@
             position: absolute;
             bottom: calc(50% + 1pt);
             width: 70%;
-            border-radius: 14pt 14pt 4pt 4pt;
-            background: linear-gradient(180deg, #22d3ee 0%, #0ea5e9 100%);
+            border-radius: 12pt 12pt 3pt 3pt;
+            background: linear-gradient(180deg, #06b6d4 0%, #0284c7 50%, #0369a1 100%);
+            box-shadow: 0 4pt 12pt rgba(6, 182, 212, 0.3);
         }
 
         .waterfall-bar.negative .segment {
             bottom: auto;
             top: calc(50% + 1pt);
-            border-radius: 4pt 4pt 14pt 14pt;
-            background: linear-gradient(180deg, #f87171 0%, #ef4444 100%);
+            border-radius: 3pt 3pt 12pt 12pt;
+            background: linear-gradient(180deg, #f87171 0%, #ef4444 50%, #dc2626 100%);
+            box-shadow: 0 4pt 12pt rgba(239, 68, 68, 0.3);
         }
 
         .waterfall-bar.total .segment {
-            background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
+            background: linear-gradient(180deg, #818cf8 0%, #6366f1 50%, #4f46e5 100%);
+            box-shadow: 0 4pt 12pt rgba(99, 102, 241, 0.35);
         }
 
         .waterfall-bar .value {
@@ -281,7 +304,8 @@
             right: -12pt;
             width: 24pt;
             height: 2pt;
-            background: rgba(15, 23, 42, 0.28);
+            background: rgba(37, 99, 235, 0.35);
+            border-radius: 999pt;
         }
 
         .logic-grid {
@@ -292,14 +316,20 @@
 
         .logic-card {
             background: #ffffff;
-            border-radius: 22pt;
-            border: 1pt solid rgba(15, 23, 42, 0.08);
-            box-shadow: 0 10pt 24pt rgba(15, 23, 42, 0.1);
-            padding: 26pt 28pt;
+            border-radius: 20pt;
+            border: 1pt solid rgba(15, 23, 42, 0.06);
+            box-shadow: 0 1pt 3pt rgba(15, 23, 42, 0.05), 0 8pt 20pt rgba(15, 23, 42, 0.09);
+            padding: 28pt 30pt;
             display: flex;
             flex-direction: column;
-            gap: 10pt;
+            gap: 12pt;
             position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .logic-card:hover {
+            box-shadow: 0 2pt 4pt rgba(15, 23, 42, 0.06), 0 12pt 28pt rgba(15, 23, 42, 0.12);
+            transform: translateY(-1pt);
         }
 
         .logic-card::before {
@@ -308,17 +338,17 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 6pt;
-            border-radius: 22pt 22pt 0 0;
-            background: linear-gradient(90deg, #2563eb, #0ea5e9);
+            height: 5pt;
+            border-radius: 20pt 20pt 0 0;
+            background: linear-gradient(90deg, #3b82f6 0%, #2563eb 50%, #0ea5e9 100%);
         }
 
         .logic-card:nth-child(2)::before {
-            background: linear-gradient(90deg, #059669, #10b981);
+            background: linear-gradient(90deg, #10b981 0%, #059669 50%, #047857 100%);
         }
 
         .logic-card:nth-child(3)::before {
-            background: linear-gradient(90deg, #f97316, #ea580c);
+            background: linear-gradient(90deg, #f59e0b 0%, #f97316 50%, #ea580c 100%);
         }
 
         .phase-grid {
@@ -329,31 +359,39 @@
 
         .phase-card {
             background: #ffffff;
-            border-radius: 24pt;
-            border: 1pt solid rgba(15, 23, 42, 0.08);
-            box-shadow: 0 10pt 24pt rgba(15, 23, 42, 0.08);
-            padding: 24pt 26pt 28pt;
+            border-radius: 20pt;
+            border: 1pt solid rgba(15, 23, 42, 0.06);
+            box-shadow: 0 1pt 3pt rgba(15, 23, 42, 0.05), 0 8pt 20pt rgba(15, 23, 42, 0.08);
+            padding: 26pt 28pt 30pt;
             display: flex;
             flex-direction: column;
-            gap: 12pt;
+            gap: 14pt;
             position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .phase-card:hover {
+            box-shadow: 0 2pt 4pt rgba(15, 23, 42, 0.06), 0 12pt 28pt rgba(15, 23, 42, 0.11);
+            transform: translateY(-1pt);
         }
 
         .phase-card .phase-bar {
-            height: 8pt;
+            height: 9pt;
             border-radius: 999pt;
-            background: rgba(37, 99, 235, 0.16);
+            background: rgba(59, 130, 246, 0.12);
             overflow: hidden;
             position: relative;
+            box-shadow: inset 0 1pt 2pt rgba(15, 23, 42, 0.06);
         }
 
         .phase-card .phase-bar span {
             display: block;
             height: 100%;
             border-radius: 999pt;
-            background: linear-gradient(90deg, #2563eb, #38bdf8);
+            background: linear-gradient(90deg, #3b82f6 0%, #2563eb 50%, #0ea5e9 100%);
             width: var(--width, 100%);
             margin-left: var(--offset, 0%);
+            box-shadow: 0 2pt 6pt rgba(37, 99, 235, 0.3);
         }
 
         .kpi-matrix {
@@ -363,13 +401,20 @@
         }
 
         .kpi-card {
-            border-radius: 24pt;
-            padding: 24pt 26pt;
+            border-radius: 20pt;
+            padding: 26pt 30pt;
             color: #ffffff;
             display: flex;
             flex-direction: column;
-            gap: 10pt;
-            box-shadow: 0 12pt 28pt rgba(15, 23, 42, 0.18);
+            gap: 12pt;
+            box-shadow: 0 2pt 4pt rgba(15, 23, 42, 0.08), 0 10pt 24pt rgba(15, 23, 42, 0.15);
+            border: 1pt solid rgba(255, 255, 255, 0.12);
+            transition: all 0.2s ease;
+        }
+
+        .kpi-card:hover {
+            box-shadow: 0 3pt 6pt rgba(15, 23, 42, 0.10), 0 14pt 32pt rgba(15, 23, 42, 0.18);
+            transform: translateY(-2pt);
         }
 
         .kpi-card h3 {
@@ -395,22 +440,23 @@
         }
 
         .timeline-line {
-            height: 3pt;
-            background: rgba(30, 64, 175, 0.35);
+            height: 4pt;
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.25) 0%, rgba(37, 99, 235, 0.4) 50%, rgba(59, 130, 246, 0.25) 100%);
             border-radius: 999pt;
             position: relative;
+            box-shadow: 0 2pt 6pt rgba(37, 99, 235, 0.15);
         }
 
         .milestone-dot {
             position: absolute;
             top: 50%;
             transform: translate(-50%, -50%);
-            width: 14pt;
-            height: 14pt;
+            width: 16pt;
+            height: 16pt;
             border-radius: 50%;
-            background: linear-gradient(135deg, #2563eb, #0ea5e9);
-            border: 3pt solid #ffffff;
-            box-shadow: 0 6pt 16pt rgba(30, 64, 175, 0.3);
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #0ea5e9 100%);
+            border: 3.5pt solid #ffffff;
+            box-shadow: 0 0 0 1pt rgba(59, 130, 246, 0.2), 0 6pt 16pt rgba(37, 99, 235, 0.35);
         }
 
         .timeline-grid {
@@ -446,7 +492,7 @@
         .slide.compact .slide-label { font-size: 11pt; margin-top: 60pt; }
         .slide.compact ul,
         .slide.compact ol { margin: 5pt 0; }
-        .slide.compact .accent-bar { top: 40pt; }
+        .slide.compact .accent-bar { top: 45pt; }
 
         /* Additional layout classes that were missing */
         .org-chart {
@@ -464,13 +510,20 @@
         }
 
         .org-card {
-            background: linear-gradient(160deg, rgba(37, 99, 235, 0.08), rgba(14, 165, 233, 0.06));
-            border: 1pt solid rgba(15, 23, 42, 0.12);
-            border-radius: 16pt;
-            padding: 16pt 18pt;
+            background: linear-gradient(145deg, rgba(59, 130, 246, 0.08) 0%, rgba(37, 99, 235, 0.05) 50%, rgba(14, 165, 233, 0.06) 100%);
+            border: 1pt solid rgba(59, 130, 246, 0.15);
+            border-radius: 14pt;
+            padding: 18pt 22pt;
             flex: 1;
             min-width: 200pt;
             max-width: 320pt;
+            box-shadow: 0 1pt 3pt rgba(15, 23, 42, 0.04), 0 4pt 10pt rgba(59, 130, 246, 0.08);
+            transition: all 0.2s ease;
+        }
+
+        .org-card:hover {
+            box-shadow: 0 2pt 4pt rgba(15, 23, 42, 0.05), 0 6pt 14pt rgba(59, 130, 246, 0.12);
+            transform: translateY(-1pt);
         }
 
         .org-card.wide {
@@ -502,63 +555,94 @@
         }
 
         .org-connector {
-            height: 16pt;
-            width: 2pt;
-            background: rgba(37, 99, 235, 0.3);
+            height: 18pt;
+            width: 3pt;
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.4) 0%, rgba(37, 99, 235, 0.25) 100%);
             margin: 0 auto;
+            border-radius: 999pt;
         }
 
         /* Risk table styles */
         .risk-table {
             width: 100%;
-            border-collapse: collapse;
-            margin-top: 14pt;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 16pt;
             font-size: 11pt;
+            border-radius: 14pt;
+            overflow: hidden;
+            box-shadow: 0 1pt 3pt rgba(15, 23, 42, 0.04), 0 4pt 12pt rgba(15, 23, 42, 0.08);
         }
 
         .risk-table th {
-            background: linear-gradient(160deg, #2563eb, #0ea5e9);
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #0ea5e9 100%);
             color: #ffffff;
-            padding: 10pt 14pt;
+            padding: 12pt 16pt;
             text-align: left;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 12pt;
+            letter-spacing: 0.02em;
+        }
+
+        .risk-table th:first-child {
+            border-radius: 14pt 0 0 0;
+        }
+
+        .risk-table th:last-child {
+            border-radius: 0 14pt 0 0;
         }
 
         .risk-table td {
-            padding: 10pt 14pt;
-            border-bottom: 1pt solid rgba(15, 23, 42, 0.1);
-            color: #334155;
-            line-height: 1.4;
+            padding: 12pt 16pt;
+            border-bottom: 1pt solid rgba(15, 23, 42, 0.08);
+            color: #475569;
+            line-height: 1.5;
+            background: #ffffff;
         }
 
-        .risk-table tr:nth-child(even) {
-            background: rgba(148, 163, 184, 0.06);
+        .risk-table tr:nth-child(even) td {
+            background: rgba(148, 163, 184, 0.04);
+        }
+
+        .risk-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .risk-table tr:last-child td:first-child {
+            border-radius: 0 0 0 14pt;
+        }
+
+        .risk-table tr:last-child td:last-child {
+            border-radius: 0 0 14pt 0;
         }
 
         .severity {
             display: inline-block;
-            padding: 4pt 10pt;
-            border-radius: 12pt;
-            font-weight: 600;
+            padding: 5pt 12pt;
+            border-radius: 999pt;
+            font-weight: 700;
             font-size: 9pt;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
+            border: 1pt solid;
         }
 
         .severity.high {
-            background: #fef3c7;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
             color: #92400e;
+            border-color: #fbbf24;
         }
 
         .severity.critical {
-            background: #fee2e2;
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
             color: #991b1b;
+            border-color: #f87171;
         }
 
         .severity.medium {
-            background: #dbeafe;
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
             color: #1e40af;
+            border-color: #60a5fa;
         }
 
         /* Dual layout and action cards */
@@ -569,12 +653,20 @@
         }
 
         .action-card {
-            background: linear-gradient(160deg, rgba(37, 99, 235, 0.06), rgba(14, 165, 233, 0.04));
-            border-radius: 18pt;
-            padding: 20pt 22pt;
+            background: linear-gradient(145deg, rgba(59, 130, 246, 0.06) 0%, rgba(37, 99, 235, 0.04) 50%, rgba(14, 165, 233, 0.05) 100%);
+            border-radius: 16pt;
+            padding: 24pt 26pt;
             display: flex;
             flex-direction: column;
-            gap: 12pt;
+            gap: 14pt;
+            border: 1pt solid rgba(59, 130, 246, 0.12);
+            box-shadow: 0 1pt 3pt rgba(15, 23, 42, 0.04), 0 4pt 12pt rgba(59, 130, 246, 0.06);
+            transition: all 0.2s ease;
+        }
+
+        .action-card:hover {
+            box-shadow: 0 2pt 4pt rgba(15, 23, 42, 0.05), 0 6pt 16pt rgba(59, 130, 246, 0.10);
+            transform: translateY(-1pt);
         }
 
         .action-card h3 {
@@ -603,16 +695,25 @@
 
         .option-card {
             background: #ffffff;
-            border: 1pt solid rgba(15, 23, 42, 0.12);
+            border: 1pt solid rgba(15, 23, 42, 0.08);
             border-radius: 12pt;
-            padding: 12pt 14pt;
+            padding: 14pt 16pt;
+            box-shadow: 0 1pt 3pt rgba(15, 23, 42, 0.04), 0 3pt 8pt rgba(15, 23, 42, 0.06);
+            transition: all 0.2s ease;
+        }
+
+        .option-card:hover {
+            box-shadow: 0 2pt 4pt rgba(15, 23, 42, 0.05), 0 6pt 14pt rgba(15, 23, 42, 0.09);
+            transform: translateY(-1pt);
+            border-color: rgba(59, 130, 246, 0.2);
         }
 
         .option-card strong {
             display: block;
             font-size: 11pt;
-            margin-bottom: 6pt;
+            margin-bottom: 7pt;
             color: #2563eb;
+            font-weight: 700;
         }
 
         .option-card ul {
@@ -630,23 +731,26 @@
         .title-meta {
             display: flex;
             flex-direction: column;
-            gap: 4pt;
-            margin-top: 10pt;
+            gap: 6pt;
+            margin-top: 14pt;
         }
 
         .title-meta p {
-            font-size: 12pt;
+            font-size: 12.5pt;
             color: #475569;
+            line-height: 1.5;
+            font-weight: 400;
         }
 
         /* Slide numbers */
         .slide-number {
             position: absolute;
-            bottom: 20pt;
-            right: 30pt;
-            font-size: 11pt;
+            bottom: 24pt;
+            right: 34pt;
+            font-size: 10pt;
             color: #94a3b8;
-            font-weight: 500;
+            font-weight: 600;
+            letter-spacing: 0.03em;
         }
 
         /* Extra compact adjustments for very dense slides */
