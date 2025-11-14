@@ -1,0 +1,947 @@
+/* Custom CSS for UCSF-Stanford Phase 1 Slides - Reveal.js Version */
+
+/* Base Typography and Colors */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #0f172a;
+}
+
+/* Reveal.js Section Styling */
+.reveal .slides section {
+    text-align: left;
+    padding: 45pt 55pt;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20pt;
+    overflow: visible;
+    background: #ffffff;
+}
+
+.reveal .slides section.compact {
+    padding: 40pt 50pt;
+    gap: 16pt;
+}
+
+.reveal .slides section.extra-compact {
+    padding: 35pt 45pt;
+    gap: 12pt;
+}
+
+/* Sparse slides - enhanced to fill page better */
+.reveal .slides section.sparse {
+    padding: 50pt 60pt;
+    gap: 30pt;
+    justify-content: center;
+}
+
+.reveal .slides section.sparse h1 {
+    font-size: 38pt;
+    margin-bottom: 20pt;
+}
+
+.reveal .slides section.sparse h2 {
+    font-size: 22pt;
+    margin: 20pt 0 10pt 0;
+}
+
+.reveal .slides section.sparse p,
+.reveal .slides section.sparse li {
+    font-size: 14pt;
+    line-height: 1.7;
+    margin: 10pt 0;
+}
+
+.reveal .slides section.sparse .title-meta p {
+    font-size: 15pt;
+    margin: 12pt 0;
+}
+
+/* Accent Bar */
+.accent-bar {
+    position: absolute;
+    top: 45pt;
+    left: 55pt;
+    width: 120pt;
+    height: 4pt;
+    background: linear-gradient(to right, #0891b2 0%, #2563eb 50%, #059669 100%);
+}
+
+.compact .accent-bar {
+    top: 40pt;
+}
+
+.extra-compact .accent-bar {
+    top: 35pt;
+}
+
+.sparse .accent-bar {
+    top: 50pt;
+    width: 150pt;
+    height: 5pt;
+}
+
+/* Slide Label */
+.slide-label {
+    font-size: 13pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2563eb;
+    font-weight: 600;
+    margin-top: 68pt;
+}
+
+.compact .slide-label {
+    font-size: 11pt;
+    margin-top: 60pt;
+}
+
+.extra-compact .slide-label {
+    font-size: 10pt;
+    margin-top: 50pt;
+}
+
+.sparse .slide-label {
+    font-size: 14pt;
+    margin-top: 75pt;
+}
+
+/* Typography - Default */
+h1 {
+    font-size: 30pt;
+    font-weight: 500;
+    color: #0f172a;
+    margin: 0;
+    letter-spacing: -0.3pt;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 18pt;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 12pt 0 6pt 0;
+}
+
+h3 {
+    font-size: 16pt;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 10pt 0 6pt 0;
+}
+
+h4 {
+    font-size: 13pt;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 8pt 0 4pt 0;
+}
+
+p {
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #334155;
+    margin: 6pt 0;
+}
+
+ul, ol {
+    margin: 6pt 0;
+    padding-left: 18pt;
+}
+
+li {
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #334155;
+    margin: 3pt 0;
+}
+
+strong {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+/* Compact Typography Adjustments */
+.compact h1 { font-size: 24pt; }
+.compact h2 { font-size: 15pt; margin: 10pt 0 5pt 0; }
+.compact h3 { font-size: 13pt; margin: 8pt 0 4pt 0; }
+.compact h4 { font-size: 12pt; margin: 6pt 0 3pt 0; }
+.compact p,
+.compact li { font-size: 10pt; line-height: 1.4; margin: 2pt 0; }
+.compact ul,
+.compact ol { margin: 5pt 0; }
+
+/* Extra Compact Typography Adjustments */
+.extra-compact h1 { font-size: 22pt; }
+.extra-compact h2 { font-size: 14pt; margin: 8pt 0 4pt 0; }
+.extra-compact h3 { font-size: 12pt; margin: 6pt 0 3pt 0; }
+.extra-compact h4 { font-size: 11pt; margin: 5pt 0 2pt 0; }
+.extra-compact p,
+.extra-compact li { font-size: 9.5pt; line-height: 1.35; margin: 1pt 0; }
+.extra-compact ul,
+.extra-compact ol { margin: 4pt 0; padding-left: 16pt; }
+
+/* Layout Components */
+.columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260pt, 1fr));
+    gap: 18pt;
+}
+
+.pill {
+    display: inline-block;
+    font-size: 10pt;
+    padding: 4pt 14pt;
+    border-radius: 999pt;
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 500;
+}
+
+/* Domain Grid and Cards */
+.domain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200pt, 1fr));
+    gap: 18pt;
+}
+
+.domain-card {
+    background: #ffffff;
+    border: 1pt solid rgba(15, 23, 42, 0.12);
+    border-radius: 18pt;
+    padding: 18pt 20pt 22pt;
+    box-shadow: 0 8pt 18pt rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 10pt;
+}
+
+.domain-card h3 {
+    font-size: 14pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #0f172a;
+    margin-bottom: 2pt;
+}
+
+.domain-card ul {
+    list-style: disc;
+    padding-left: 16pt;
+}
+
+.domain-card li {
+    font-size: 11pt;
+    line-height: 1.45;
+    color: #334155;
+}
+
+.compact .domain-card {
+    padding: 16pt 18pt 18pt;
+}
+
+.compact .domain-card h3 {
+    font-size: 13pt;
+}
+
+.compact .domain-card li {
+    font-size: 10pt;
+}
+
+.extra-compact .domain-card {
+    padding: 12pt 14pt 14pt;
+    gap: 6pt;
+}
+
+.extra-compact .domain-card h3 {
+    font-size: 12pt;
+    margin-bottom: 1pt;
+}
+
+.extra-compact .domain-card li {
+    font-size: 9.5pt;
+    line-height: 1.35;
+}
+
+/* Logic Layout */
+.logic-layout {
+    display: grid;
+    grid-template-columns: minmax(240pt, 1fr) minmax(340pt, 1fr);
+    gap: 28pt;
+    align-items: stretch;
+}
+
+.extra-compact .logic-layout {
+    gap: 18pt;
+}
+
+.rationale-card {
+    background: linear-gradient(160deg, rgba(14, 116, 144, 0.12), rgba(37, 99, 235, 0.08));
+    border-radius: 20pt;
+    padding: 26pt 28pt;
+    display: flex;
+    flex-direction: column;
+    gap: 14pt;
+    border: 1pt solid rgba(15, 23, 42, 0.08);
+}
+
+.rationale-card ol {
+    padding-left: 18pt;
+}
+
+.extra-compact .rationale-card {
+    padding: 18pt 20pt;
+    gap: 10pt;
+}
+
+/* Waterfall Chart */
+.waterfall-chart {
+    background: linear-gradient(180deg, rgba(148, 163, 184, 0.18), rgba(15, 23, 42, 0.06));
+    border-radius: 22pt;
+    padding: 28pt 32pt 36pt;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18pt;
+}
+
+.waterfall-bars {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24pt;
+    height: 200pt;
+    padding: 0 6pt;
+}
+
+.waterfall-bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2pt;
+    background: #1d4ed8;
+    opacity: 0.8;
+}
+
+.waterfall-bar {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 44pt;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12pt;
+}
+
+.waterfall-bar .segment {
+    position: absolute;
+    bottom: calc(50% + 1pt);
+    width: 70%;
+    border-radius: 14pt 14pt 4pt 4pt;
+    background: linear-gradient(180deg, #22d3ee 0%, #0ea5e9 100%);
+}
+
+.waterfall-bar.negative .segment {
+    bottom: auto;
+    top: calc(50% + 1pt);
+    border-radius: 4pt 4pt 14pt 14pt;
+    background: linear-gradient(180deg, #f87171 0%, #ef4444 100%);
+}
+
+.waterfall-bar.total .segment {
+    background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
+}
+
+.waterfall-bar .value {
+    margin-top: auto;
+    font-size: 12pt;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.waterfall-bar.negative .value {
+    margin-top: 0;
+    margin-bottom: auto;
+}
+
+.waterfall-bar .label {
+    font-size: 10pt;
+    text-align: center;
+    color: #475569;
+    line-height: 1.35;
+}
+
+.waterfall-bar .connector {
+    position: absolute;
+    top: 50%;
+    right: -12pt;
+    width: 24pt;
+    height: 2pt;
+    background: rgba(15, 23, 42, 0.28);
+}
+
+.extra-compact .waterfall-chart {
+    padding: 20pt 24pt 28pt;
+}
+
+.extra-compact .waterfall-bars {
+    height: 160pt;
+    gap: 18pt;
+}
+
+/* Logic Grid and Cards */
+.logic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260pt, 1fr));
+    gap: 20pt;
+}
+
+.logic-card {
+    background: #ffffff;
+    border-radius: 22pt;
+    border: 1pt solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10pt 24pt rgba(15, 23, 42, 0.1);
+    padding: 26pt 28pt;
+    display: flex;
+    flex-direction: column;
+    gap: 10pt;
+    position: relative;
+}
+
+.logic-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6pt;
+    border-radius: 22pt 22pt 0 0;
+    background: linear-gradient(90deg, #2563eb, #0ea5e9);
+}
+
+.logic-card:nth-child(2)::before {
+    background: linear-gradient(90deg, #059669, #10b981);
+}
+
+.logic-card:nth-child(3)::before {
+    background: linear-gradient(90deg, #f97316, #ea580c);
+}
+
+.compact .logic-card {
+    padding: 20pt 22pt;
+    gap: 8pt;
+}
+
+.extra-compact .logic-card {
+    padding: 18pt 20pt;
+    gap: 8pt;
+}
+
+/* Phase Grid and Cards */
+.phase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260pt, 1fr));
+    gap: 20pt;
+}
+
+.phase-card {
+    background: #ffffff;
+    border-radius: 24pt;
+    border: 1pt solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10pt 24pt rgba(15, 23, 42, 0.08);
+    padding: 24pt 26pt 28pt;
+    display: flex;
+    flex-direction: column;
+    gap: 12pt;
+    position: relative;
+}
+
+.phase-card .phase-bar {
+    height: 8pt;
+    border-radius: 999pt;
+    background: rgba(37, 99, 235, 0.16);
+    overflow: hidden;
+    position: relative;
+}
+
+.phase-card .phase-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 999pt;
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    width: var(--width, 100%);
+    margin-left: var(--offset, 0%);
+}
+
+.compact .phase-card {
+    padding: 20pt 22pt 24pt;
+    gap: 10pt;
+}
+
+.extra-compact .phase-card {
+    padding: 18pt 20pt 22pt;
+    gap: 10pt;
+}
+
+/* KPI Matrix */
+.kpi-matrix {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220pt, 1fr));
+    gap: 18pt;
+}
+
+.kpi-card {
+    border-radius: 24pt;
+    padding: 24pt 26pt;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 10pt;
+    box-shadow: 0 12pt 28pt rgba(15, 23, 42, 0.18);
+}
+
+.kpi-card h3 {
+    font-size: 14pt;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.kpi-card ol {
+    padding-left: 18pt;
+}
+
+.kpi-card li {
+    font-size: 11pt;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* Timeline */
+.timeline {
+    margin-top: 12pt;
+    display: grid;
+    gap: 24pt;
+}
+
+.timeline-line {
+    height: 3pt;
+    background: rgba(30, 64, 175, 0.35);
+    border-radius: 999pt;
+    position: relative;
+}
+
+.milestone-dot {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 14pt;
+    height: 14pt;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    border: 3pt solid #ffffff;
+    box-shadow: 0 6pt 16pt rgba(30, 64, 175, 0.3);
+}
+
+.timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24pt;
+}
+
+.milestone {
+    display: flex;
+    flex-direction: column;
+    gap: 8pt;
+    align-items: center;
+}
+
+.milestone h4 {
+    font-size: 13pt;
+    color: #0f172a;
+}
+
+.milestone ul {
+    padding-left: 16pt;
+    color: #334155;
+    text-align: left;
+}
+
+/* Org Chart */
+.org-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 14pt;
+}
+
+.org-top,
+.org-level {
+    display: flex;
+    gap: 14pt;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.org-card {
+    background: linear-gradient(160deg, rgba(37, 99, 235, 0.08), rgba(14, 165, 233, 0.06));
+    border: 1pt solid rgba(15, 23, 42, 0.12);
+    border-radius: 16pt;
+    padding: 16pt 18pt;
+    flex: 1;
+    min-width: 200pt;
+    max-width: 320pt;
+}
+
+.org-card.wide {
+    max-width: 100%;
+}
+
+.org-title {
+    font-size: 13pt;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 8pt;
+}
+
+.org-list {
+    font-size: 10pt;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.org-list div {
+    padding: 3pt 0;
+}
+
+.functional-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6pt;
+    margin-top: 6pt;
+}
+
+.org-connector {
+    height: 16pt;
+    width: 2pt;
+    background: rgba(37, 99, 235, 0.3);
+    margin: 0 auto;
+}
+
+/* Risk Table */
+.risk-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14pt;
+    font-size: 11pt;
+}
+
+.risk-table th {
+    background: linear-gradient(160deg, #2563eb, #0ea5e9);
+    color: #ffffff;
+    padding: 10pt 14pt;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12pt;
+}
+
+.risk-table td {
+    padding: 10pt 14pt;
+    border-bottom: 1pt solid rgba(15, 23, 42, 0.1);
+    color: #334155;
+    line-height: 1.4;
+}
+
+.risk-table tr:nth-child(even) {
+    background: rgba(148, 163, 184, 0.06);
+}
+
+.severity {
+    display: inline-block;
+    padding: 4pt 10pt;
+    border-radius: 12pt;
+    font-weight: 600;
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.severity.high {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.severity.critical {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.severity.medium {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.extra-compact .risk-table {
+    font-size: 10pt;
+    margin-top: 10pt;
+}
+
+.extra-compact .risk-table th {
+    font-size: 11pt;
+    padding: 8pt 12pt;
+}
+
+.extra-compact .risk-table td {
+    padding: 8pt 12pt;
+}
+
+/* Dual Layout and Action Cards */
+.dual-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320pt, 1fr));
+    gap: 20pt;
+}
+
+.action-card {
+    background: linear-gradient(160deg, rgba(37, 99, 235, 0.06), rgba(14, 165, 233, 0.04));
+    border-radius: 18pt;
+    padding: 20pt 22pt;
+    display: flex;
+    flex-direction: column;
+    gap: 12pt;
+}
+
+.action-card h3 {
+    font-size: 14pt;
+    margin: 0 0 6pt 0;
+}
+
+.action-card ol,
+.action-card ul {
+    margin: 6pt 0;
+    padding-left: 18pt;
+}
+
+.action-card li {
+    font-size: 10.5pt;
+    line-height: 1.45;
+    margin: 3pt 0;
+}
+
+.compact .action-card {
+    padding: 18pt 20pt;
+    gap: 10pt;
+}
+
+.compact .action-card h3 {
+    font-size: 13pt;
+}
+
+.compact .action-card li {
+    font-size: 10pt;
+}
+
+.extra-compact .action-card {
+    padding: 16pt 18pt;
+    gap: 8pt;
+}
+
+.extra-compact .action-card h3 {
+    font-size: 12pt;
+    margin: 0 0 4pt 0;
+}
+
+.extra-compact .action-card li {
+    font-size: 9pt;
+    line-height: 1.35;
+    margin: 1pt 0;
+}
+
+.extra-compact .dual-layout {
+    gap: 16pt;
+}
+
+/* Option Grid and Cards */
+.option-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180pt, 1fr));
+    gap: 12pt;
+    margin-top: 8pt;
+}
+
+.option-card {
+    background: #ffffff;
+    border: 1pt solid rgba(15, 23, 42, 0.12);
+    border-radius: 12pt;
+    padding: 12pt 14pt;
+}
+
+.option-card strong {
+    display: block;
+    font-size: 11pt;
+    margin-bottom: 6pt;
+    color: #2563eb;
+}
+
+.option-card ul {
+    padding-left: 16pt;
+    margin: 4pt 0;
+}
+
+.option-card li {
+    font-size: 9.5pt;
+    line-height: 1.4;
+    margin: 2pt 0;
+}
+
+.compact .option-grid {
+    gap: 10pt;
+}
+
+.compact .option-card {
+    padding: 11pt 13pt;
+}
+
+.compact .option-card strong {
+    font-size: 10.5pt;
+}
+
+.compact .option-card li {
+    font-size: 9pt;
+    line-height: 1.35;
+}
+
+.extra-compact .option-grid {
+    gap: 10pt;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.extra-compact .option-card {
+    padding: 10pt 12pt;
+}
+
+.extra-compact .option-card strong {
+    font-size: 10pt;
+    margin-bottom: 4pt;
+}
+
+.extra-compact .option-card li {
+    font-size: 8.5pt;
+    line-height: 1.3;
+    margin: 1pt 0;
+}
+
+/* Title Meta */
+.title-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4pt;
+    margin-top: 10pt;
+}
+
+.title-meta p {
+    font-size: 12pt;
+    color: #475569;
+}
+
+/* Slide Numbers */
+.slide-number {
+    position: absolute;
+    bottom: 20pt;
+    right: 30pt;
+    font-size: 11pt;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+/* Print-specific optimizations */
+@media print {
+    @page {
+        size: 1280px 720px landscape;
+        margin: 0;
+    }
+
+    body {
+        margin: 0;
+        background: #ffffff;
+    }
+
+    .reveal {
+        width: 1280px !important;
+        height: 720px !important;
+    }
+
+    .reveal .slides {
+        width: 1280px !important;
+        height: 720px !important;
+    }
+
+    .reveal .slides section {
+        width: 1280px !important;
+        height: 720px !important;
+        page-break-after: always;
+        page-break-inside: avoid;
+        overflow: hidden;
+    }
+
+    .reveal .slides section:last-child {
+        page-break-after: auto;
+    }
+
+    /* Extra compact print adjustments */
+    .extra-compact {
+        padding: 30pt 40pt;
+        gap: 8pt;
+    }
+
+    .compact {
+        padding: 35pt 45pt;
+        gap: 14pt;
+    }
+
+    .extra-compact p,
+    .extra-compact li {
+        font-size: 8.5pt;
+        line-height: 1.25;
+    }
+
+    .extra-compact .option-card li {
+        font-size: 7.5pt;
+    }
+
+    .extra-compact h1 {
+        font-size: 20pt;
+    }
+
+    .extra-compact h2 {
+        font-size: 13pt;
+        margin: 6pt 0 3pt 0;
+    }
+
+    .extra-compact h3 {
+        font-size: 11pt;
+        margin: 5pt 0 2pt 0;
+    }
+
+    .risk-table {
+        font-size: 9.5pt;
+    }
+
+    .extra-compact .risk-table {
+        font-size: 8.5pt;
+    }
+
+    .extra-compact .risk-table th {
+        font-size: 10pt;
+        padding: 6pt 10pt;
+    }
+
+    .extra-compact .risk-table td {
+        padding: 6pt 10pt;
+    }
+}
